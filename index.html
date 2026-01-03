@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Chen | Senior Data Scientist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            background: #0A0A0F;
+            color: #FFFFFF;
+        }
+        
+        .mono {
+            font-family: 'IBM Plex Mono', monospace;
+        }
+        
+        .bg-primary {
+            background: #0A0A0F;
+        }
+        
+        .bg-secondary {
+            background: #1A1A2E;
+        }
+        
+        .accent-cyan {
+            color: #00FFFF;
+        }
+        
+        .border-accent {
+            border-color: #00FFFF;
+        }
+        
+        .hover-accent:hover {
+            border-color: #00FFFF;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+        
+        .dot-grid {
+            background-image: radial-gradient(circle, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .card-hover:hover {
+            border-color: #00FFFF;
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+        
+        @media (min-width: 640px) {
+            .bento-grid {
+                gap: 1.5rem;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .bento-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        .metric-highlight {
+            color: #00FFFF;
+            font-weight: 600;
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.3), transparent);
+            margin: 2rem 0;
+        }
+        
+        @media (min-width: 640px) {
+            .section-divider {
+                margin: 3rem 0;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .section-divider {
+                margin: 4rem 0;
+            }
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #00FFFF;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #00FFFF;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #00FFFF, #0080FF);
+            border: none;
+            color: #000;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid #00FFFF;
+            color: #00FFFF;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(0, 255, 255, 0.1);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+        
+        /* Scroll animations */
+        .animate-element {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .animate-element.animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Mobile menu hamburger animation */
+        .hamburger-line {
+            transition: all 0.3s ease;
+        }
+        
+        .hamburger-open .hamburger-line:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        
+        .hamburger-open .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger-open .hamburger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+        
+        /* Mobile responsive text sizes */
+        @media (max-width: 640px) {
+            .hero-title {
+                font-size: 2rem;
+                line-height: 1.1;
+            }
+        }
+        
+        @media (min-width: 640px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+        }
+        
+        @media (min-width: 1280px) {
+            .hero-title {
+                font-size: 4rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-primary">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-primary/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
+            <div class="flex justify-between items-center">
+                <div class="mono text-lg sm:text-xl font-semibold accent-cyan">ALEX_CHEN.DS</div>
+                
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-btn" class="md:hidden w-8 h-8 flex flex-col justify-center items-center space-y-1">
+                    <span class="hamburger-line w-6 h-0.5 bg-cyan-400"></span>
+                    <span class="hamburger-line w-6 h-0.5 bg-cyan-400"></span>
+                    <span class="hamburger-line w-6 h-0.5 bg-cyan-400"></span>
+                </button>
+                
+                <!-- Desktop menu -->
+                <div class="hidden md:flex space-x-6 lg:space-x-8">
+                    <a href="#experience" class="nav-link text-sm uppercase tracking-wider">Experience</a>
+                    <a href="#projects" class="nav-link text-sm uppercase tracking-wider">Projects</a>
+                    <a href="#skills" class="nav-link text-sm uppercase tracking-wider">Skills</a>
+                    <a href="#contact" class="nav-link text-sm uppercase tracking-wider">Contact</a>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="md:hidden hidden mt-4 pb-4 border-t border-white/10">
+                <div class="flex flex-col space-y-3 pt-4">
+                    <a href="#experience" class="nav-link text-sm uppercase tracking-wider text-center py-2 hover:bg-white/5 rounded">Experience</a>
+                    <a href="#projects" class="nav-link text-sm uppercase tracking-wider text-center py-2 hover:bg-white/5 rounded">Projects</a>
+                    <a href="#skills" class="nav-link text-sm uppercase tracking-wider text-center py-2 hover:bg-white/5 rounded">Skills</a>
+                    <a href="#contact" class="nav-link text-sm uppercase tracking-wider text-center py-2 hover:bg-white/5 rounded">Contact</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Progress Bar -->
+        <div class="absolute bottom-0 left-0 w-full h-1 bg-white/10">
+            <div id="scroll-progress" class="h-full bg-gradient-to-r from-cyan-500 to-blue-500 transition-all duration-150 ease-out" style="width: 0%"></div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center dot-grid pt-16 sm:pt-20">
+        <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-20">
+            <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center">
+                <div class="lg:col-span-7 xl:col-span-6 text-center lg:text-left order-2 lg:order-1">
+                    <div class="mono text-xs sm:text-sm lg:text-base accent-cyan mb-3 sm:mb-4 uppercase tracking-wider">// Senior Data Scientist</div>
+                    <h1 class="hero-title font-bold mb-4 sm:mb-6 leading-tight">
+                        Machine Learning<br>
+                        <span class="accent-cyan">Predictive Analytics</span>
+                    </h1>
+                    <p class="text-sm sm:text-base lg:text-lg xl:text-xl text-gray-300 mb-6 sm:mb-8 leading-relaxed">
+                        <span class="metric-highlight">6+ years of experience</span> in Deep Learning, NLP, and advanced analytics. 
+                        Specialized in building production ML systems that generate over 
+                        <span class="metric-highlight">$5M in measurable annual business value</span> through data-driven innovation.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 lg:gap-6 mb-6 sm:mb-8 max-w-md lg:max-w-none mx-auto lg:mx-0">
+                        <button class="btn-primary px-6 sm:px-8 lg:px-10 py-3 lg:py-4 rounded-lg font-semibold text-sm sm:text-base lg:text-lg">
+                            View Projects
+                        </button>
+                        <button class="btn-secondary px-6 sm:px-8 lg:px-10 py-3 lg:py-4 rounded-lg font-semibold text-sm sm:text-base lg:text-lg">
+                            Connect on LinkedIn
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-center lg:justify-start space-x-4 lg:space-x-6 mb-6 sm:mb-8">
+                        <a href="https://linkedin.com/in/alex-chen" target="_blank" rel="noopener noreferrer" class="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 bg-cyan-500/20 rounded-lg flex items-center justify-center text-gray-400 hover:text-cyan-400 hover:bg-cyan-500/30 transition-all duration-300">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                        <a href="https://github.com/alex-chen" target="_blank" rel="noopener noreferrer" class="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 bg-cyan-500/20 rounded-lg flex items-center justify-center text-gray-400 hover:text-cyan-400 hover:bg-cyan-500/30 transition-all duration-300">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-5 xl:col-span-6 order-1 lg:order-2">
+                    <!-- Key Metrics -->
+                    <div class="bg-secondary/50 backdrop-blur-sm border border-white/10 rounded-2xl p-4 sm:p-6 lg:p-8 xl:p-10 glow-effect max-w-md lg:max-w-none mx-auto">
+                        <div class="mono text-xs sm:text-sm lg:text-base accent-cyan mb-4 sm:mb-6 lg:mb-8 uppercase tracking-wider">// Key Metrics</div>
+                        <div class="space-y-3 sm:space-y-4 lg:space-y-6 xl:space-y-8">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-300 text-sm sm:text-base lg:text-lg">Experience</span>
+                                <span class="metric-highlight mono text-base sm:text-lg lg:text-xl xl:text-2xl">6+ Years</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-300 text-sm sm:text-base lg:text-lg">Business Value</span>
+                                <span class="metric-highlight mono text-base sm:text-lg lg:text-xl xl:text-2xl">$5M+</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-300 text-sm sm:text-base lg:text-lg">Model Accuracy</span>
+                                <span class="metric-highlight mono text-base sm:text-lg lg:text-xl xl:text-2xl">94%</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-300 text-sm sm:text-base lg:text-lg">Revenue Impact</span>
+                                <span class="metric-highlight mono text-base sm:text-lg lg:text-xl xl:text-2xl">$3.2M</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Technical Skills - Bento Grid -->
+    <section id="skills" class="py-12 sm:py-16 lg:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-8 sm:mb-12 lg:mb-16">
+                <div class="mono text-xs sm:text-sm accent-cyan mb-3 sm:mb-4 uppercase tracking-wider">// Technical Stack</div>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold">Core Technologies</h2>
+            </div>
+            
+            <div class="bento-grid">
+                <!-- Programming & Tools -->
+                <div class="bg-secondary/50 backdrop-blur-sm border border-white/10 rounded-xl p-4 sm:p-6 lg:p-8 card-hover">
+                    <div class="flex items-center mb-4 sm:mb-6">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-cyan-500/20 rounded-lg flex items-center justify-center mr-3 sm:mr-4 flex-shrink-0">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6 accent-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-semibold">Programming & Tools</h3>
+                    </div>
+                    <div class="space-y-3 sm:space-y-4">
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-gray-300 font-medium text-sm sm:text-base">Python</span>
+                                <span class="mono text-xs sm:text-sm accent-cyan">Expert</span>
+                            </div>
+                            <div class="text-xs sm:text-sm text-gray-400">• Pandas, Scikit-learn, NumPy</div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-gray-300 font-medium text-sm sm:text-base">SQL</span>
+                                <span class="mono text-xs sm:text-sm accent-cyan">Expert</span>
+                            </div>
+                            <div class="text-xs sm:text-sm text-gray-400">• PostgreSQL, Snowflake</div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-300 font-medium text-sm sm:text-base">R</span>
+                                <span class="mono text-xs sm:text-sm accent-cyan">Advanced</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ML & Deep Learning -->
+                <div class="bg-secondary/50 backdrop-blur-sm border border-white/10 rounded-xl p-4 sm:p-6 lg:p-8 card-hover">
+                    <div class="flex items-center mb-4 sm:mb-6">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-cyan-500/20 rounded-lg flex items-center justify-center mr-3 sm:mr-4 flex-shrink-0">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6 accent-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-semibold">ML & Deep Learning</h3>
+                    </div>
+                    <div class="space-y-3 sm:space-y-4">
+                        <div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-300 font-medium text-sm sm:text-base">XGBoost</span>
+                                <span class="mono text-xs sm:text-sm accent-cyan">Expert</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-300 font-medium text-sm sm:text-base">TensorFlow</span>
+                                <span class="mono text-xs sm:text-sm accent-cyan">Advanced</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-gray-300 font-medium text-sm sm:text-base">PyTorch</span>
+                                <span class="mono text-xs sm:text-sm accent-cyan">Advanced</span>
+                            </div>
+                            <div class="text-xs sm:text-sm text-gray-400">• NLP/Transformers, Computer Vision</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Big Data & Cloud -->
+                <div class="bg-secondary/50 backdrop-blur-sm border border-white/10 rounded-xl p-4 sm:p-6 lg:p-8 card-hover">
+                    <div class="flex items-center mb-4 sm:mb-6">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-cyan-500/20 rounded-lg flex items-center justify-center mr-3 sm:mr-4 flex-shrink-0">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6 accent-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-semibold">Big Data & Cloud</h3>
+                    </div>
+                    <div class="space-y-3 sm:space-y-4">
+                        <div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-300 font-medium text-sm sm:text-base">AWS SageMaker</span>
+                                <span class="mono text-xs sm:text-sm accent-cyan">Advanced</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-300 font-medium text-sm sm:text-base">Apache Spark</span>
+                                <span class="mono text-xs sm:text-sm accent-cyan">Expert</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-300 font-medium text-sm sm:text-base">Docker</span>
+                                <span class="mono text-xs sm:text-sm accent-cyan">Advanced</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-300 font-medium text-sm sm:text-base">Kubernetes</span>
+                                <span class="mono text-xs sm:text-sm accent-cyan">Intermediate</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Professional Experience -->
+    <section id="experience" class="py-12 sm:py-16 lg:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-8 sm:mb-12 lg:mb-16">
+                <div class="mono text-xs sm:text-sm accent-cyan mb-3 sm:mb-4 uppercase tracking-wider">// Professional Impact</div>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold">Experience & Results</h2>
+            </div>
+            
+            <div class="space-y-6 sm:space-y-8">
+                <!-- Lead Data Scientist -->
+                <div class="bg-secondary/50 backdrop-blur-sm border border-white/10 rounded-xl p-4 sm:p-6 lg:p-8 card-hover">
+                    <div class="flex flex-col lg:flex-row lg:justify-between lg:items-start mb-4 sm:mb-6">
+                        <div class="flex-1 mb-4 lg:mb-0">
+                            <h3 class="text-xl sm:text-2xl font-bold mb-2">Lead Data Scientist</h3>
+                            <p class="accent-cyan text-base sm:text-lg font-semibold">Global Retail Tech Corporation</p>
+                            <p class="text-gray-400 mono text-sm">New York, NY</p>
+                        </div>
+                        <div class="flex-shrink-0">
+                            <span class="bg-cyan-500/20 text-cyan-400 px-3 sm:px-4 py-2 rounded-lg mono text-xs sm:text-sm">Jan 2021 – Present</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6 lg:grid lg:grid-cols-2 lg:gap-8 lg:space-y-0">
+                        <div>
+                            <h4 class="font-semibold mb-3 sm:mb-4 accent-cyan text-base sm:text-lg">Business Impact</h4>
+                            <ul class="space-y-3 sm:space-y-4 text-gray-300">
+                                <li class="flex items-start">
+                                    <span class="accent-cyan mr-2 mt-1 flex-shrink-0 text-sm">▸</span>
+                                    <span class="text-sm sm:text-base leading-relaxed">Generated <span class="metric-highlight">$3.2M incremental revenue</span> quarterly through advanced recommendation systems</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="accent-cyan mr-2 mt-1 flex-shrink-0 text-sm">▸</span>
+                                    <span class="text-sm sm:text-base leading-relaxed">Improved insight generation speed by <span class="metric-highlight">65%</span> using automated ML pipelines</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="accent-cyan mr-2 mt-1 flex-shrink-0 text-sm">▸</span>
+                                    <span class="text-sm sm:text-base leading-relaxed">Reduced cloud computing costs by <span class="metric-highlight">$150K annually</span></span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-3 sm:mb-4 accent-cyan text-base sm:text-lg">Technical Achievements</h4>
+                            <ul class="space-y-3 sm:space-y-4 text-gray-300">
+                                <li class="flex items-start">
+                                    <span class="accent-cyan mr-2 mt-1 flex-shrink-0 text-sm">▸</span>
+                                    <span class="text-sm sm:text-base leading-relaxed">Developed <span class="metric-highlight">Transformer-based NLP model</span> analyzing 500K+ product reviews</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="accent-cyan mr-2 mt-1 flex-shrink-0 text-sm">▸</span>
+                                    <span class="text-sm sm:text-base leading-relaxed">Built real-time recommendation engine increasing CTR by <span class="metric-highlight">18%</span></span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="accent-cyan mr-2 mt-1 flex-shrink-0 text-sm">▸</span>
+                                    <span class="text-sm sm:text-base leading-relaxed">Established MLOps framework reducing deployment time</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Scientist -->
+                <div class="bg-secondary/50 backdrop-blur-sm border border-white/10 rounded-xl p-4 sm:p-6 lg:p-8 card-hover">
+                    <div class="flex flex-col lg:flex-row lg:justify-between lg:items-start mb-4 sm:mb-6">
+                        <div class="flex-1 mb-4 lg:mb-0">
+                            <h3 class="text-xl sm:text-2xl font-bold mb-2">Data Scientist</h3>
+                            <p class="accent-cyan text-base sm:text-lg font-semibold">Capital Financial Services</p>
+                            <p class="text-gray-400 mono text-sm">Chicago, IL</p>
+                        </div>
+                        <div class="flex-shrink-0">
+                            <span class="bg-cyan-500/20 text-cyan-400 px-3 sm:px-4 py-2 rounded-lg mono text-xs sm:text-sm">Aug 2018 – Dec 2020</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6 lg:grid lg:grid-cols-2 lg:gap-8 lg:space-y-0">
+                        <div>
+                            <h4 class="font-semibold mb-3 sm:mb-4 accent-cyan text-base sm:text-lg">Model Performance</h4>
+                            <ul class="space-y-3 sm:space-y-4 text-gray-300">
+                                <li class="flex items-start">
+                                    <span class="accent-cyan mr-2 mt-1 flex-shrink-0 text-sm">▸</span>
+                                    <span class="text-sm sm:text-base leading-relaxed">Achieved <span class="metric-highlight">94% precision</span> in fraud detection using XGBoost on 20M+ transactions</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="accent-cyan mr-2 mt-1 flex-shrink-0 text-sm">▸</span>
+                                    <span class="text-sm sm:text-base leading-relaxed">Reduced false positives by <span class="metric-highlight">15%</span> through advanced feature engineering</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-3 sm:mb-4 accent-cyan text-base sm:text-lg">Process Automation</h4>
+                            <ul class="space-y-3 sm:space-y-4 text-gray-300">
+                                <li class="flex items-start">
+                                    <span class="accent-cyan mr-2 mt-1 flex-shrink-0 text-sm">▸</span>
+                                    <span class="text-sm sm:text-base leading-relaxed">Eliminated <span class="metric-highlight">40+ hours of manual labor</span> per quarter through automation</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="accent-cyan mr-2 mt-1 flex-shrink-0 text-sm">▸</span>
+                                    <span class="text-sm sm:text-base leading-relaxed">Improved data availability for analytics by <span class="metric-highlight">30%</span></span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Projects & Publications -->
+    <section id="projects" class="py-12 sm:py-16 lg:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-8 sm:mb-12 lg:mb-16">
+                <div class="mono text-xs sm:text-sm accent-cyan mb-3 sm:mb-4 uppercase tracking-wider">// Featured Work</div>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold">Projects & Publications</h2>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Predictive Maintenance -->
+                <div class="bg-secondary/50 backdrop-blur-sm border border-white/10 rounded-xl p-4 sm:p-6 lg:p-8 card-hover">
+                    <div class="flex items-start mb-4 sm:mb-6">
+                        <div class="w-12 h-12 sm:w-16 sm:h-16 bg-cyan-500/20 rounded-xl flex items-center justify-center mr-3 sm:mr-4 flex-shrink-0">
+                            <svg class="w-6 h-6 sm:w-8 sm:h-8 accent-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-bold mb-1">Predictive Maintenance System</h3>
+                            <p class="text-gray-400 mono text-xs sm:text-sm">IoT Equipment Monitoring</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4 sm:mb-6 text-sm sm:text-base leading-relaxed">
+                        Developed time-series forecasting model to predict equipment failure 7-14 days in advance. 
+                        Achieved <span class="metric-highlight">88% accuracy</span> using sensor data from industrial IoT devices.
+                    </p>
+                    <div class="mb-4 sm:mb-6">
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-gray-400">Project Completion</span>
+                            <span class="accent-cyan mono progress-text" data-target="85">0%</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-cyan-500 to-blue-500 h-2 rounded-full progress-bar" data-width="85" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-cyan-500/20 text-cyan-400 px-2 sm:px-3 py-1 rounded-full text-xs mono">Python</span>
+                        <span class="bg-cyan-500/20 text-cyan-400 px-2 sm:px-3 py-1 rounded-full text-xs mono">Time-Series</span>
+                        <span class="bg-cyan-500/20 text-cyan-400 px-2 sm:px-3 py-1 rounded-full text-xs mono">Flask</span>
+                        <span class="bg-cyan-500/20 text-cyan-400 px-2 sm:px-3 py-1 rounded-full text-xs mono">IoT</span>
+                    </div>
+                </div>
+
+                <!-- Ethical AI Research -->
+                <div class="bg-secondary/50 backdrop-blur-sm border border-white/10 rounded-xl p-4 sm:p-6 lg:p-8 card-hover">
+                    <div class="flex items-start mb-4 sm:mb-6">
+                        <div class="w-12 h-12 sm:w-16 sm:h-16 bg-cyan-500/20 rounded-xl flex items-center justify-center mr-3 sm:mr-4 flex-shrink-0">
+                            <svg class="w-6 h-6 sm:w-8 sm:h-8 accent-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-bold mb-1">Ethical AI Research</h3>
+                            <p class="text-gray-400 mono text-xs sm:text-sm">Published Research Paper</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4 sm:mb-6 text-sm sm:text-base leading-relaxed">
+                        Co-authored comprehensive research on bias mitigation techniques in deep learning recommendation systems. 
+                        Published in <span class="metric-highlight">Journal of Data Science & Ethics</span>.
+                    </p>
+                    <div class="mb-4 sm:mb-6">
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-gray-400">Research Progress</span>
+                            <span class="accent-cyan mono progress-text" data-target="92">0%</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-cyan-500 to-blue-500 h-2 rounded-full progress-bar" data-width="92" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-cyan-500/20 text-cyan-400 px-2 sm:px-3 py-1 rounded-full text-xs mono">Research</span>
+                        <span class="bg-cyan-500/20 text-cyan-400 px-2 sm:px-3 py-1 rounded-full text-xs mono">Ethics</span>
+                        <span class="bg-cyan-500/20 text-cyan-400 px-2 sm:px-3 py-1 rounded-full text-xs mono">Deep Learning</span>
+                        <span class="bg-cyan-500/20 text-cyan-400 px-2 sm:px-3 py-1 rounded-full text-xs mono">Bias Mitigation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Education & Certifications -->
+    <section class="py-12 sm:py-16 lg:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-8 sm:mb-12 lg:mb-16">
+                <div class="mono text-xs sm:text-sm accent-cyan mb-3 sm:mb-4 uppercase tracking-wider">// Credentials</div>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold">Education & Certifications</h2>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Education -->
+                <div class="bg-secondary/50 backdrop-blur-sm border border-white/10 rounded-xl p-4 sm:p-6 lg:p-8">
+                    <h3 class="text-xl sm:text-2xl font-bold mb-6 sm:mb-8 accent-cyan">Education</h3>
+                    <div class="space-y-6 sm:space-y-8">
+                        <div class="border-l-2 border-cyan-500 pl-4 sm:pl-6">
+                            <h4 class="text-base sm:text-lg font-semibold mb-2">Master of Science in Data Science</h4>
+                            <p class="accent-cyan font-medium mb-1 text-sm sm:text-base">Columbia University</p>
+                            <p class="text-gray-400 mono text-xs sm:text-sm mb-2 sm:mb-3">Graduated: May 2018</p>
+                            <p class="text-gray-300 text-xs sm:text-sm">Focus: Machine Learning, Statistical Modeling, Big Data Analytics</p>
+                        </div>
+                        <div class="border-l-2 border-cyan-500 pl-4 sm:pl-6">
+                            <h4 class="text-base sm:text-lg font-semibold mb-2">Bachelor of Science in Applied Mathematics</h4>
+                            <p class="accent-cyan font-medium mb-1 text-sm sm:text-base">University of Michigan</p>
+                            <p class="text-gray-400 mono text-xs sm:text-sm mb-2 sm:mb-3">Graduated: May 2016</p>
+                            <p class="text-gray-300 text-xs sm:text-sm">Minor: Computer Science, Statistics</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certifications -->
+                <div class="bg-secondary/50 backdrop-blur-sm border border-white/10 rounded-xl p-4 sm:p-6 lg:p-8">
+                    <h3 class="text-xl sm:text-2xl font-bold mb-6 sm:mb-8 accent-cyan">Certifications</h3>
+                    <div class="space-y-4 sm:space-y-6">
+                        <div class="flex items-start p-3 sm:p-4 bg-cyan-500/10 rounded-lg border border-cyan-500/30">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-cyan-500/20 rounded-lg flex items-center justify-center mr-3 sm:mr-4 flex-shrink-0">
+                                <svg class="w-5 h-5 sm:w-6 sm:h-6 accent-cyan" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm sm:text-base">AWS Certified Machine Learning – Specialty</h4>
+                                <p class="text-xs sm:text-sm text-gray-400 mono">Amazon Web Services • Valid through 2025</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start p-3 sm:p-4 bg-white/5 rounded-lg border border-white/10">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-cyan-500/20 rounded-lg flex items-center justify-center mr-3 sm:mr-4 flex-shrink-0">
+                                <svg class="w-5 h-5 sm:w-6 sm:h-6 accent-cyan" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm sm:text-base">Deep Learning Specialization</h4>
+                                <p class="text-xs sm:text-sm text-gray-400 mono">Coursera/DeepLearning.AI • Completed 2023</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start p-3 sm:p-4 bg-white/5 rounded-lg border border-white/10">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-cyan-500/20 rounded-lg flex items-center justify-center mr-3 sm:mr-4 flex-shrink-0">
+                                <svg class="w-5 h-5 sm:w-6 sm:h-6 accent-cyan" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm sm:text-base">Tableau Desktop Certified Professional</h4>
+                                <p class="text-xs sm:text-sm text-gray-400 mono">Tableau Software • Valid through 2024</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-12 sm:py-16 lg:py-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-8 sm:mb-12 lg:mb-16">
+                <div class="mono text-xs sm:text-sm accent-cyan mb-3 sm:mb-4 uppercase tracking-wider">// Connect</div>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold">Let's Build Something</h2>
+                <p class="text-base sm:text-lg lg:text-xl text-gray-300 mt-3 sm:mt-4">Ready to transform your data into business value</p>
+            </div>
+            
+            <div class="bg-secondary/50 backdrop-blur-sm border border-white/10 rounded-xl p-4 sm:p-6 lg:p-8 glow-effect">
+                <div class="grid md:grid-cols-2 gap-8 sm:gap-12">
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-semibold mb-4 sm:mb-6 accent-cyan">Contact Information</h3>
+                        <div class="space-y-4 sm:space-y-6">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 sm:w-12 sm:h-12 bg-cyan-500/20 rounded-lg flex items-center justify-center mr-3 sm:mr-4 flex-shrink-0">
+                                    <svg class="w-5 h-5 sm:w-6 sm:h-6 accent-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-gray-400 text-xs sm:text-sm">Email</p>
+                                    <p class="mono text-sm sm:text-base">alex.chen@example.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 sm:w-12 sm:h-12 bg-cyan-500/20 rounded-lg flex items-center justify-center mr-3 sm:mr-4 flex-shrink-0">
+                                    <svg class="w-5 h-5 sm:w-6 sm:h-6 accent-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-gray-400 text-xs sm:text-sm">Location</p>
+                                    <p class="mono text-sm sm:text-base">New York, NY</p>
+                                </div>
+                            </div>
+                            
+                            <div class="pt-4 sm:pt-6">
+                                <h4 class="font-semibold mb-3 sm:mb-4 accent-cyan text-sm sm:text-base">Professional Links</h4>
+                                <div class="flex space-x-3 sm:space-x-4">
+                                    <a href="https://linkedin.com/in/alex-chen-ds" target="_blank" rel="noopener noreferrer" class="w-10 h-10 sm:w-12 sm:h-12 bg-cyan-500/20 rounded-lg flex items-center justify-center hover:bg-cyan-500/30 transition-colors">
+                                        <svg class="w-5 h-5 sm:w-6 sm:h-6 accent-cyan" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.338 16.338H13.67V12.16c0-.995-.017-2.277-1.387-2.277-1.39 0-1.601 1.086-1.601 2.207v4.248H8.014v-8.59h2.559v1.174h.037c.356-.675 1.227-1.387 2.526-1.387 2.703 0 3.203 1.778 3.203 4.092v4.711zM5.005 6.575a1.548 1.548 0 11-.003-3.096 1.548 1.548 0 01.003 3.096zm-1.337 9.763H6.34v-8.59H3.667v8.59zM17.668 1H2.328C1.595 1 1 1.581 1 2.298v15.403C1 18.418 1.595 19 2.328 19h15.34c.734 0 1.332-.582 1.332-1.299V2.298C19 1.581 18.402 1 17.668 1z" clip-rule="evenodd"></path>
+                                        </svg>
+                                    </a>
+                                    <a href="https://github.com/alex-chen-ds" target="_blank" rel="noopener noreferrer" class="w-10 h-10 sm:w-12 sm:h-12 bg-cyan-500/20 rounded-lg flex items-center justify-center hover:bg-cyan-500/30 transition-colors">
+                                        <svg class="w-5 h-5 sm:w-6 sm:h-6 accent-cyan" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 0C4.477 0 0 4.484 0 10.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0110 4.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.31.678.921.678 1.856 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0020 10.017C20 4.484 15.522 0 10 0z" clip-rule="evenodd"></path>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <form id="contact-form" class="space-y-4 sm:space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2 mono">Name</label>
+                                <input type="text" class="w-full px-3 sm:px-4 py-2 sm:py-3 bg-white/5 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent text-white text-sm sm:text-base" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2 mono">Email</label>
+                                <input type="email" class="w-full px-3 sm:px-4 py-2 sm:py-3 bg-white/5 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent text-white text-sm sm:text-base" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2 mono">Message</label>
+                                <textarea rows="4" class="w-full px-3 sm:px-4 py-2 sm:py-3 bg-white/5 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent text-white text-sm sm:text-base resize-none" required></textarea>
+                            </div>
+                            <button type="submit" class="w-full btn-primary py-2 sm:py-3 px-4 sm:px-6 rounded-lg font-semibold text-sm sm:text-base">
+                                Send Message
+                            </button>
+                        </form>
+                        <div id="form-message" class="mt-4 p-3 sm:p-4 rounded-lg hidden text-sm sm:text-base"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-6 sm:py-8 border-t border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+            <p class="text-gray-400 mono text-xs sm:text-sm">&copy; 2024 Alex Chen. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                mobileMenuBtn.classList.toggle('hamburger-open');
+            });
+            
+            // Close mobile menu when clicking on links
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuBtn.classList.remove('hamburger-open');
+                });
+            });
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Contact form handling
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formMessage = document.getElementById('form-message');
+            formMessage.className = 'mt-4 p-3 sm:p-4 rounded-lg bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 text-sm sm:text-base';
+            formMessage.textContent = 'Message sent successfully! I\'ll get back to you within 24 hours.';
+            formMessage.classList.remove('hidden');
+            
+            // Reset form
+            this.reset();
+            
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                formMessage.classList.add('hidden');
+            }, 5000);
+        });
+
+        // Add scroll effect to navigation and progress bar
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            const progressBar = document.getElementById('scroll-progress');
+            
+            // Update navigation background
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(10, 10, 15, 0.95)';
+            } else {
+                nav.style.background = 'rgba(10, 10, 15, 0.9)';
+            }
+            
+            // Calculate scroll progress
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollProgress = (scrollTop / scrollHeight) * 100;
+            
+            // Update progress bar width
+            progressBar.style.width = `${Math.min(scrollProgress, 100)}%`;
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, observerOptions);
+
+        // Progress bar animation function
+        function animateProgressBar(progressBar, progressText, targetWidth) {
+            let currentWidth = 0;
+            const increment = targetWidth / 60; // Animation over ~1 second (60 frames)
+            
+            const animate = () => {
+                if (currentWidth < targetWidth) {
+                    currentWidth += increment;
+                    const width = Math.min(currentWidth, targetWidth);
+                    progressBar.style.width = `${width}%`;
+                    progressText.textContent = `${Math.round(width)}%`;
+                    requestAnimationFrame(animate);
+                } else {
+                    progressBar.style.width = `${targetWidth}%`;
+                    progressText.textContent = `${targetWidth}%`;
+                }
+            };
+            
+            animate();
+        }
+
+        // Enhanced observer for progress bars
+        const progressObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const progressBar = entry.target.querySelector('.progress-bar');
+                    const progressText = entry.target.querySelector('.progress-text');
+                    
+                    if (progressBar && progressText) {
+                        const targetWidth = parseInt(progressBar.getAttribute('data-width'));
+                        setTimeout(() => {
+                            animateProgressBar(progressBar, progressText, targetWidth);
+                        }, 300); // Small delay for better visual effect
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+
+        // Observe all animatable elements
+        document.addEventListener('DOMContentLoaded', () => {
+            const animateElements = document.querySelectorAll('.card-hover, .bento-grid > div, section > div > div > h2, section > div > div > .mono, .space-y-6 > div, .space-y-8 > div, .grid > div, .bg-secondary\\/50');
+            
+            animateElements.forEach(el => {
+                el.classList.add('animate-element');
+                observer.observe(el);
+            });
+
+            // Observe project cards for progress bar animation
+            const projectCards = document.querySelectorAll('#projects .card-hover');
+            projectCards.forEach(card => {
+                progressObserver.observe(card);
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'986a29ef53476a1e',t:'MTc1OTEzNTEwMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
